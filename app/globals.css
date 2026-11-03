@@ -139,3 +139,317 @@ body {
     animation: none;
   }
 }
+
+/* ---------- Motion & polish ---------- */
+:root {
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Hero entrance: one short, staggered sequence on page load */
+.enter {
+  animation: enter 800ms var(--ease-out) both;
+  animation-delay: calc(var(--d, 0) * 90ms + 60ms);
+}
+.enter-name {
+  animation: enter-name 1000ms var(--ease-out) both;
+  animation-delay: 140ms;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes enter-name {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(8px);
+    letter-spacing: 0.01em;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Faint ledger grid behind the hero */
+.hero-grid {
+  background-image: linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(
+    ellipse 75% 65% at 50% 20%,
+    #000 25%,
+    transparent 75%
+  );
+  opacity: 0.5;
+}
+
+/* Status dot: a slow ring that marks "current" */
+.status-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: var(--accent);
+  animation: ping 2.4s var(--ease-out) infinite;
+}
+@keyframes ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  80%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* Trace: bars draw after the hero text, then tools fade in */
+.span-bar {
+  animation-delay: calc(var(--i) * 140ms + 650ms);
+}
+.span-tools {
+  animation: fade-in 500ms ease both;
+  animation-delay: calc(var(--i) * 140ms + 1050ms);
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.trace-row:hover {
+  background: color-mix(in srgb, var(--line) 35%, transparent);
+}
+.trace-row:hover .trace-label {
+  color: var(--accent);
+}
+
+/* Scroll reveal (only hides content once JS has confirmed it can show it again) */
+:root[data-js] [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 700ms var(--ease-out),
+    transform 700ms var(--ease-out);
+  transition-delay: calc(var(--d, 0) * 80ms);
+}
+:root[data-js] [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Header gets its border and shadow once you scroll */
+.site-header {
+  border-bottom: 1px solid transparent;
+  transition:
+    border-color 250ms ease,
+    box-shadow 250ms ease,
+    background-color 250ms ease;
+}
+:root[data-scrolled] .site-header {
+  border-color: var(--line);
+  box-shadow: 0 10px 30px -20px rgba(0, 0, 0, 0.5);
+}
+
+/* Active section in the nav */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.25rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 300ms var(--ease-out);
+}
+.nav-link[aria-current="true"] {
+  color: var(--text);
+}
+.nav-link[aria-current="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Work timeline fills with amber as you scroll through it */
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--accent);
+  transform-origin: top;
+  transform: scaleY(0);
+}
+@supports (animation-timeline: view()) {
+  .timeline::before {
+    animation: timeline-fill linear both;
+    animation-timeline: view();
+    animation-range: entry 25% cover 65%;
+  }
+}
+@keyframes timeline-fill {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  border-radius: 0.65rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+  transition:
+    transform 200ms var(--ease-out),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+.btn:hover {
+  transform: translateY(-1px);
+}
+.btn:active {
+  transform: translateY(0);
+}
+.btn-sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+}
+.btn-lg {
+  padding: 0.75rem 1.25rem;
+}
+.btn-solid {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.btn-solid:hover {
+  box-shadow: 0 10px 28px -12px var(--accent);
+}
+.btn-soft {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 38%, transparent);
+  color: var(--text);
+}
+.btn-soft:hover {
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+}
+.btn-outline {
+  border-color: var(--line);
+  color: var(--text);
+}
+.btn-outline:hover {
+  border-color: var(--accent);
+}
+.btn .arrow {
+  transition: transform 200ms var(--ease-out);
+}
+.btn:hover .arrow {
+  transform: translate(2px, -2px);
+}
+.btn[data-copied="yes"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Project rows */
+.project-row::before {
+  content: "";
+  position: absolute;
+  left: -1.25rem;
+  top: 2rem;
+  bottom: 2rem;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 350ms var(--ease-out);
+}
+.project-row:hover::before,
+.project-row:focus-within::before {
+  transform: scaleY(1);
+}
+.project-row:hover .project-title {
+  color: var(--accent);
+}
+
+/* Contact email underline grows on hover */
+.email-link {
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-size: 0% 2px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 400ms var(--ease-out);
+}
+.email-link:hover,
+.email-link:focus-visible {
+  background-size: 100% 2px;
+}
+
+/* Theme switch: circular reveal from the button (View Transitions) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: theme-reveal 600ms var(--ease-out);
+}
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--vt-x, 100%) var(--vt-y, 0));
+  }
+  to {
+    clip-path: circle(var(--vt-r, 150%) at var(--vt-x, 100%) var(--vt-y, 0));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter,
+  .enter-name,
+  .span-tools,
+  .status-dot::after {
+    animation: none;
+  }
+  :root[data-js] [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .timeline::before {
+    animation: none;
+  }
+  .btn,
+  .btn:hover,
+  .btn .arrow,
+  .btn:hover .arrow {
+    transform: none;
+  }
+}
+
+/* The copy button needs JavaScript; hide it when JS is off */
+:root:not([data-js]) [data-copy] {
+  display: none;
+}
