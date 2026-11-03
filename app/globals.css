@@ -1,26 +1,141 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Ledger navy + amber highlight. Dark is the default; light via data-theme. */
+:root,
+:root[data-theme="dark"] {
+  --bg: #0e1a2b;
+  --raised: #15243a;
+  --line: #24364f;
+  --text: #e6ecf3;
+  --muted: #93a3b8;
+  --accent: #f2b33d;
+  --accent-ink: #0e1a2b;
+  --rail: #2c4060;
+  color-scheme: dark;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root[data-theme="light"] {
+  --bg: #f3f5f8;
+  --raised: #ffffff;
+  --line: #d5dce5;
+  --text: #0e1a2b;
+  --muted: #55657a;
+  --accent: #94600a;
+  --accent-ink: #ffffff;
+  --rail: #c9d2de;
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* No saved choice yet: follow the system setting */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --bg: #f3f5f8;
+    --raised: #ffffff;
+    --line: #d5dce5;
+    --text: #0e1a2b;
+    --muted: #55657a;
+    --accent: #94600a;
+    --accent-ink: #ffffff;
+    --rail: #c9d2de;
+    color-scheme: light;
   }
 }
 
+@theme inline {
+  --color-bg: var(--bg);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-rail: var(--rail);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-code);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.display {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-variation-settings: "wdth" 100;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+}
+
+.link-underline {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 150ms;
+}
+.link-underline:hover {
+  text-decoration-color: var(--accent);
+}
+
+/* Request trace: bars draw left to right once on page load */
+.span-bar {
+  transform-origin: left center;
+  animation: span-draw 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 140ms + 200ms);
+}
+@keyframes span-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Theme toggle icons follow the active theme */
+.icon-sun {
+  display: none;
+}
+:root[data-theme="light"] .icon-sun {
+  display: block;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .icon-sun {
+    display: block;
+  }
+  :root:not([data-theme]) .icon-moon {
+    display: none;
+  }
+}
+:root[data-theme="light"] .icon-moon {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .span-bar {
+    animation: none;
+  }
 }
