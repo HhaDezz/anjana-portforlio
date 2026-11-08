@@ -8,7 +8,7 @@ export const site = {
   email: "anjana7dilan@gmail.com",
   location: "Colombo, Sri Lanka",
   // TODO: replace "#" with your LinkedIn profile URL
-  linkedin: "#",
+  linkedin: "https://www.linkedin.com/in/anjana-ariyasinghe-1479252a6/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3B2a1qOIbOQ0i0kYu7uvfGjw%3D%3D",
   // TODO: put a public copy of your CV (no address, phone or references) at public/cv/Anjana-Ariyasinghe-CV.pdf
   cv: "/cv/Anjana-Ariyasinghe-CV.pdf",
   description:
