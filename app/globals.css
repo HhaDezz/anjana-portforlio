@@ -453,3 +453,32 @@ body {
 :root:not([data-js]) [data-copy] {
   display: none;
 }
+
+/* Portrait in the hero: an amber frame offset behind the photo */
+.portrait {
+  position: relative;
+  margin: 0;
+}
+.portrait::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--accent);
+  border-radius: 1.75rem;
+  transform: translate(14px, 14px);
+  opacity: 0.85;
+}
+.portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 1.75rem;
+  background: linear-gradient(to top, color-mix(in srgb, var(--bg) 35%, transparent), transparent 40%);
+  pointer-events: none;
+}
+@media (max-width: 1023px) {
+  .portrait::before {
+    transform: translate(8px, 8px);
+  }
+}

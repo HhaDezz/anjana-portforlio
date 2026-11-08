@@ -1,6 +1,13 @@
 import ThemeToggle from "./components/ThemeToggle";
 import Trace from "./components/Trace";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { site, experience, projects, education, certifications, extras, type Project } from "./data";
+
+// Links only render once they're real, so visitors never hit a dead end.
+// The CV button appears as soon as the PDF exists in public/ (checked at build time).
+const hasCv = existsSync(join(process.cwd(), "public", site.cv));
+const hasLinkedin = site.linkedin !== "#" && site.linkedin.length > 0;
 
 const projectGroups = [
   { kind: "professional", title: "Professional", lead: "Built at work and for clients" },
@@ -83,7 +90,7 @@ function ProjectList({ items }: { items: Project[] }) {
                         href={p.repoUrl}
                         target={p.repoUrl === "#" ? undefined : "_blank"}
                         rel="noopener noreferrer"
-                        aria-label={`View the code for ${p.name}`}
+                        aria-label={`View code for ${p.name}`}
                         className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-line px-4 py-2 text-sm font-medium transition-colors hover:border-accent"
                       >
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -143,28 +150,49 @@ export default function Home() {
 
       <main id="main">
         {/* Hero */}
-        <section id="top" className="mx-auto max-w-6xl px-4 pb-20 pt-16 sm:px-8 sm:pt-24">
-          <p className="mb-6 flex items-center gap-2 text-sm text-muted">
-            <span className="size-2 rounded-full bg-accent" aria-hidden="true" />
-            {site.role} at {experience[0].company.replace(" Information System", "")}, {site.location}
-          </p>
-          <h1 className="display max-w-4xl text-[clamp(2.75rem,8vw,6rem)] font-bold">{site.name}</h1>
-          <p className="mt-6 max-w-3xl text-balance text-xl leading-relaxed text-muted sm:text-2xl">
-            I build the API, the query behind it, and the page that ranks for it.
-          </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <a
-              href={`mailto:${site.email}`}
-              className="rounded-lg bg-accent px-5 py-3 font-medium text-accent-ink transition-opacity hover:opacity-90"
-            >
-              Email me
-            </a>
-            <a
-              href={site.cv}
-              className="rounded-lg border border-line px-5 py-3 font-medium transition-colors hover:border-accent"
-            >
-              Download CV
-            </a>
+        <section id="top" className="mx-auto max-w-6xl px-4 pb-20 pt-12 sm:px-8 sm:pt-20">
+          <div className="grid items-center gap-10 lg:grid-cols-[1fr_auto] lg:gap-16">
+            <div className="order-2 lg:order-1">
+              <p className="mb-6 flex items-center gap-2 text-sm text-muted">
+                <span className="size-2 rounded-full bg-accent" aria-hidden="true" />
+                {site.role} at {experience[0].company.replace(" Information System", "")}, {site.location}
+              </p>
+              <h1 className="display max-w-4xl text-[clamp(2.75rem,8vw,6rem)] font-bold">{site.name}</h1>
+              <p className="mt-6 max-w-3xl text-balance text-xl leading-relaxed text-muted sm:text-2xl">
+                I build the API, the query behind it, and the page that ranks for it.
+              </p>
+              <div className="mt-9 flex flex-wrap gap-3">
+                <a
+                  href={`mailto:${site.email}`}
+                  className="rounded-lg bg-accent px-5 py-3 font-medium text-accent-ink transition-opacity hover:opacity-90"
+                >
+                  Email me
+                </a>
+                {hasCv && (
+                  <a
+                    href={site.cv}
+                    download
+                    className="rounded-lg border border-line px-5 py-3 font-medium transition-colors hover:border-accent"
+                  >
+                    Download CV
+                  </a>
+                )}
+              </div>
+            </div>
+
+            <figure className="portrait order-1 w-36 sm:w-44 lg:order-2 lg:w-[19rem] xl:w-[21rem]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/anjana-960.webp"
+                srcSet="/anjana-480.webp 480w, /anjana-960.webp 960w"
+                sizes="(min-width: 1280px) 336px, (min-width: 1024px) 304px, 192px"
+                width={960}
+                height={1200}
+                alt={`${site.name}, software engineer`}
+                fetchPriority="high"
+                className="relative z-[1] block aspect-square h-auto w-full rounded-[1.75rem] border border-line object-cover object-[50%_12%] lg:aspect-[4/5]"
+              />
+            </figure>
           </div>
 
           <div className="mt-16">
@@ -305,11 +333,18 @@ export default function Home() {
             >
               {site.email}
             </a>
-            <p className="mt-8">
-              <a href={site.linkedin} className="link-underline text-muted hover:text-text">
-                LinkedIn
-              </a>
-            </p>
+            {hasLinkedin && (
+              <p className="mt-8">
+                <a
+                  href={site.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link-underline text-muted hover:text-text"
+                >
+                  LinkedIn
+                </a>
+              </p>
+            )}
           </div>
         </section>
       </main>

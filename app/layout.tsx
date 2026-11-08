@@ -101,6 +101,7 @@ const personSchema = {
   name: site.name,
   jobTitle: site.role,
   url: site.url,
+  image: `${site.url}/anjana-960.webp`,
   email: `mailto:${site.email}`,
   address: {
     "@type": "PostalAddress",

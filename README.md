@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Anjana Ariyasinghe: portfolio
 
-## Getting Started
+Personal portfolio built with Next.js 16 and Tailwind CSS 4. Fully static: every route is prerendered at build time.
 
-First, run the development server:
+**Live:** https://anjana-sachin.dev
+
+## Run it locally
+
+Needs Node.js 20.9 or newer.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Command             | What it does                         |
+| ------------------- | ------------------------------------ |
+| `npm run dev`       | Development server                   |
+| `npm run build`     | Production build                     |
+| `npm start`         | Serve the production build           |
+| `npm run lint`      | ESLint                               |
+| `npm run typecheck` | TypeScript only                      |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Editing content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All text lives in **`app/data.ts`**: profile, links, experience, projects, education and certifications. The page reads from it, so you rarely need to touch `app/page.tsx`.
 
-## Learn More
+- **Domain:** `site.url`. Used for SEO, the sitemap, `robots.txt` and link previews. Change it if the domain changes.
+- **LinkedIn:** set `site.linkedin`. The link stays hidden while it's `"#"`.
+- **CV:** put a public copy at `public/cv/Anjana-Ariyasinghe-CV.pdf` (leave out your address, phone and references). The "Download CV" button appears automatically on the next build.
+- **Projects:** `liveUrl: null` shows "no public demo"; `repoUrl` adds a "View code" button.
 
-To learn more about Next.js, take a look at the following resources:
+## Images and icons
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| File                                            | Used for                                   |
+| ----------------------------------------------- | ------------------------------------------ |
+| `public/anjana-480.webp`, `anjana-960.webp`     | Hero portrait                              |
+| `app/favicon.ico`, `app/icon.svg`               | Browser tab icon                           |
+| `app/apple-icon.png`                            | iPhone / iPad home screen                  |
+| `public/icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | Android / installed app (see `app/manifest.ts`) |
+| `app/opengraph-image.jpg`, `app/twitter-image.jpg` | Preview when the link is shared (1200 × 630) |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploy to Vercel
 
-## Deploy on Vercel
+1. Push this repository to GitHub.
+2. In Vercel, choose **Add New → Project**, import the repository and keep the defaults (framework: Next.js, build: `next build`).
+3. Under **Settings → Domains**, add `anjana-sachin.dev` and create the DNS records Vercel shows at your domain registrar.
+4. Every push to `main` deploys automatically.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+After the first deploy:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Check the link preview with the [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) and the [Open Graph debugger](https://www.opengraph.xyz/).
+- Add the site to [Google Search Console](https://search.google.com/search-console) and submit `https://anjana-sachin.dev/sitemap.xml`.
+
+`next.config.ts` adds security headers (HSTS, no framing, no MIME sniffing, a strict referrer policy) and caches the photo and icons for a week.

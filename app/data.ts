@@ -4,7 +4,7 @@ export const site = {
   name: "Anjana Ariyasinghe",
   role: "Software Engineer",
   // TODO: replace with your real domain once it's deployed (used for SEO + sitemap)
-  url: "https://anjanaariyasinghe.vercel.app",
+  url: "https://anjana-sachin.dev",
   email: "anjana7dilan@gmail.com",
   location: "Colombo, Sri Lanka",
   // TODO: replace "#" with your LinkedIn profile URL
@@ -245,6 +245,32 @@ export const projects: Project[] = [
     noDemo: "Back end only. It powers the Anjana Admin demo.",
     // TODO: replace "#" with the repository URL
     repoUrl: "https://github.com/HhaDezz/admin-full-stack-back-end.git",
+  },
+  {
+    kind: "personal",
+    name: "JWT token blacklist",
+    context: "From the Anjana Admin API, 2026",
+    summary:
+      "Real sign-out for stateless JWTs, with no Redis or other extra service. When someone signs out, their token is stored as a SHA-256 hash in PostgreSQL until it would have expired, and every request is checked against that list.",
+    highlights: [
+      "Sign-out takes effect immediately: the JWT filter rejects revoked tokens on the next request",
+      "Stores only SHA-256 hashes, so a database leak exposes no usable tokens",
+      "Each entry lives only until the token's own expiry; an hourly job clears the rest",
+      "One indexed table in the database you already run, created by a Flyway migration",
+    ],
+    stack: [
+      "Java 17",
+      "Spring Boot 4",
+      "Spring Security",
+      "Spring Data JPA",
+      "PostgreSQL",
+      "Flyway",
+      "JJWT",
+    ],
+    liveUrl: null,
+    noDemo: "Back-end service. Runs inside the Anjana Admin API.",
+    repoUrl:
+      "https://github.com/HhaDezz/admin-full-stack-back-end/blob/main/src/main/java/com/atelier/api/security/TokenBlacklistService.java",
   },
 ];
 

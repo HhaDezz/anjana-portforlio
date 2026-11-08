@@ -8,7 +8,7 @@ export default function Trace() {
     >
       <div className="mb-6 flex flex-wrap items-center justify-between gap-2 font-mono text-sm">
         <span className="flex items-center gap-2 text-text">
-          <span className="rounded bg-accent/15 px-1.5 py-0.5 text-xs font-medium text-accent">
+          <span className="rounded bg-accent px-1.5 py-0.5 text-xs font-medium text-accent-ink">
             GET
           </span>
           /anjana
