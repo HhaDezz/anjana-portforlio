@@ -8,7 +8,8 @@ export const site = {
   email: "anjana7dilan@gmail.com",
   location: "Colombo, Sri Lanka",
   // TODO: replace "#" with your LinkedIn profile URL
-  linkedin: "https://www.linkedin.com/in/anjana-ariyasinghe-1479252a6/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3B2a1qOIbOQ0i0kYu7uvfGjw%3D%3D",
+  linkedin:
+    "https://www.linkedin.com/in/anjana-ariyasinghe-1479252a6/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3B2a1qOIbOQ0i0kYu7uvfGjw%3D%3D",
   // TODO: put a public copy of your CV (no address, phone or references) at public/cv/Anjana-Ariyasinghe-CV.pdf
   cv: "/cv/Anjana-Ariyasinghe-CV.pdf",
   description:
@@ -248,29 +249,30 @@ export const projects: Project[] = [
   },
   {
     kind: "personal",
-    name: "JWT token blacklist",
-    context: "From the Anjana Admin API, 2026",
+    name: "JWT Blacklist for Spring Boot",
+    context: "Personal project, 2026",
     summary:
-      "Real sign-out for stateless JWTs, with no Redis or other extra service. When someone signs out, their token is stored as a SHA-256 hash in PostgreSQL until it would have expired, and every request is checked against that list.",
+      "Real sign-out for stateless JWTs. A Spring Boot starter that remembers signed-out tokens in Redis until they would have expired, so every request can reject them with one fast lookup.",
     highlights: [
-      "Sign-out takes effect immediately: the JWT filter rejects revoked tokens on the next request",
-      "Stores only SHA-256 hashes, so a database leak exposes no usable tokens",
-      "Each entry lives only until the token's own expiry; an hourly job clears the rest",
-      "One indexed table in the database you already run, created by a Flyway migration",
+      "One Redis lookup per request, and nothing to clean up: each entry expires with its token",
+      "Stores only SHA-256 hashes, so whoever can read Redis can't replay a live JWT",
+      '"Sign out everywhere" revokes all of a user\'s tokens, checked in the same round trip',
+      "Choose to fail closed or open when Redis is down; failed sign-outs always surface",
+      "Auto-configured from spring.data.redis.*, works with any JWT library, in-memory store for tests",
     ],
     stack: [
       "Java 17",
       "Spring Boot 4",
-      "Spring Security",
-      "Spring Data JPA",
-      "PostgreSQL",
-      "Flyway",
-      "JJWT",
+      "Spring Data Redis",
+      "Redis",
+      "Lettuce",
+      "JUnit 5",
+      "GitHub Actions",
     ],
     liveUrl: null,
-    noDemo: "Back-end service. Runs inside the Anjana Admin API.",
-    repoUrl:
-      "https://github.com/HhaDezz/admin-full-stack-back-end/blob/main/src/main/java/com/atelier/api/security/TokenBlacklistService.java",
+    noDemo: "Library. Add it to any Spring Boot app as a Maven dependency.",
+    // TODO: confirm this matches the GitHub repo you created
+    repoUrl: "https://github.com/HhaDezz/jwt-blacklist-redis",
   },
 ];
 

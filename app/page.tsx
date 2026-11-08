@@ -1,12 +1,10 @@
 import ThemeToggle from "./components/ThemeToggle";
 import Trace from "./components/Trace";
-import { existsSync } from "node:fs";
-import { join } from "node:path";
 import { site, experience, projects, education, certifications, extras, type Project } from "./data";
 
 // Links only render once they're real, so visitors never hit a dead end.
-// The CV button appears as soon as the PDF exists in public/ (checked at build time).
-const hasCv = existsSync(join(process.cwd(), "public", site.cv));
+// Set site.cv to "" in data.ts to hide the CV button.
+const hasCv = site.cv.length > 0;
 const hasLinkedin = site.linkedin !== "#" && site.linkedin.length > 0;
 
 const projectGroups = [
