@@ -274,6 +274,31 @@ export const projects: Project[] = [
     // TODO: confirm this matches the GitHub repo you created
     repoUrl: "https://github.com/HhaDezz/jwt-blacklist-redis",
   },
+  {
+    kind: "personal",
+    name: "GA4 SEO dashboard",
+    context: "Personal project, 2025",
+    summary:
+      "An analytics dashboard for a WordPress site's content team. It pulls Google Analytics 4 data through the GA4 Data API and matches each page path to its WordPress post or course, so editors see traffic and engagement by title instead of by URL.",
+    highlights: [
+      "Ten GA4 metrics per page, including active and new users, views, sessions, events and engagement time",
+      "Page paths mapped to WordPress posts and courses through the WordPress REST API",
+      "Server-side DataTables with search, sorting, pagination, date-range and category filters",
+      "Per-page detail view, a link to the live page, and sign-in to protect the data",
+    ],
+    stack: [
+      "Laravel 12",
+      "PHP 8.2",
+      "GA4 Data API",
+      "WordPress REST API",
+      "DataTables",
+      "jQuery",
+      "Bootstrap",
+    ],
+    liveUrl: null,
+    noDemo: "Runs on private Google Analytics data, so there's no public demo.",
+    repoUrl:"https://github.com/HhaDezz/SEO-GA4-Dashboard",
+  },
 ];
 
 export const education = [
